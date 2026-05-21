@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(apt-cache show qt6-charts-dev)",
+      "Bash(apt-cache show libqt6charts6-dev)",
+      "Bash(sudo apt-get install -y libqt6charts6-dev)",
+      "Bash(mkdir -p build)",
+      "Bash(cmake .. -DCMAKE_BUILD_TYPE=Release)",
+      "Bash(cmake --build .)",
+      "Bash(cmake --build /home/ujin_pc/programing/calculation/build)",
+      "Bash(cmake --build build --parallel)",
+      "Bash(ls -lh /home/ujin_pc/programing/calculation/*.md)"
+    ]
+  }
+}

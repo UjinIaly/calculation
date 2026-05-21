@@ -1,0 +1,4 @@
+/home/ujin_pc/programing/calculation/build/CMakeFiles/WinderCalculation.dir
+/home/ujin_pc/programing/calculation/build/CMakeFiles/edit_cache.dir
+/home/ujin_pc/programing/calculation/build/CMakeFiles/rebuild_cache.dir
+/home/ujin_pc/programing/calculation/build/CMakeFiles/WinderCalculation_autogen.dir
