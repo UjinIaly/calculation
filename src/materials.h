@@ -3,6 +3,7 @@
 #include <QString>
 #include <QMap>
 #include <QStringList>
+#include <QVector>
 
 struct Material {
     QString name;
@@ -74,6 +75,28 @@ inline QMap<QString, Material> getMaterials()
     m["Пользовательский"]    = {"Пользовательский",    900, 1000, 7800};
 
     return m;
+}
+
+// ─── Пресеты полосы (данные с завода) ────────────────────────────────────────
+
+struct StripPreset {
+    QString name;           // Отображаемое имя в ComboBox
+    double  thickness;      // мм — толщина полосы
+    double  width;          // м  — ширина полосы
+    double  speed;          // м/с — скорость выхода из последней клети
+    QString materialKey;    // ключ в getMaterials(), пусто = без автовыбора
+};
+
+// Заводские данные: Ст3сп и Х70 после прокатки (Excel "таблица листы.xlsx")
+//   Ст3сп: h0=90мм → 8 проходов → h=1.998мм, b=1831мм, L=1329м, Vвых=18.88м/с
+//   Х70:   h0=110мм → 8 проходов → h=12.7мм,  b=2334мм, L=256м,  Vвых=2.50м/с
+inline QVector<StripPreset> getStripPresets()
+{
+    return {
+        {"— без пресета —",                   0,      0,      0,      ""},
+        {"Ст3сп (завод): h=2.0мм, b=1831мм",  1.998,  1.831,  18.884, "Ст3сп (ГОСТ 380)"},
+        {"Х70 (завод): h=12.7мм, b=2334мм",  12.698,  2.334,   2.495, "Х70 (API 5L)"},
+    };
 }
 
 // Список марок в порядке для ComboBox

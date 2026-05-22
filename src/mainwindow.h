@@ -30,6 +30,7 @@ public:
 
 private slots:
     void onMaterialChanged(const QString& name);
+    void onStripPresetChanged(int index);
     void onCalculate();
     void onExportPdf();
 
@@ -78,6 +79,7 @@ private:
     QDoubleSpinBox* spDrumInertia;
 
     // Полоса
+    QComboBox*      cbStripPreset;
     QDoubleSpinBox* spStripThickness;
     QDoubleSpinBox* spStripWidth;
     QDoubleSpinBox* spStripSpeed;

@@ -9,7 +9,8 @@
       "Bash(cmake --build .)",
       "Bash(cmake --build /home/ujin_pc/programing/calculation/build)",
       "Bash(cmake --build build --parallel)",
-      "Bash(ls -lh /home/ujin_pc/programing/calculation/*.md)"
+      "Bash(ls -lh /home/ujin_pc/programing/calculation/*.md)",
+      "Bash(python3:*)"
     ]
   }
 }

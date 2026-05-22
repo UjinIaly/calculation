@@ -92,6 +92,7 @@ CalculationResult Calculator::calculate(const WinderParams& p)
     result.rows.resize(N);
 
     double maxRequired = 0.0;
+    bool   torqueOk   = true;
 
     for (int i = 0; i < N; i++) {
         ResultRow& row = result.rows[i];
@@ -154,14 +155,15 @@ CalculationResult Calculator::calculate(const WinderParams& p)
                                               p.baseSpeed, p.overload);
         row.motorTorqueAvail = row.motorTorqueMax / (1.0 + p.overload / 100.0);
 
+        // Пошаговая проверка: достаточен ли момент двигателя именно в этот момент
+        if (row.momentTotal / p.gearRatio > row.motorTorqueMax)
+            torqueOk = false;
+
         if (row.momentTotal > maxRequired)
             maxRequired = row.momentTotal;
     }
 
-    // Проверка: достаточно ли момента (сравниваем с максимальным доступным)
-    // momentTotal — момент на барабане; делим на передаточное отношение для сравнения с двигателем
     double maxRequiredOnMotor = maxRequired / p.gearRatio;
-    double maxMotorAvail      = result.rows[0].motorTorqueMax; // макс. в начале (мин. обороты)
 
     result.maxRequiredTorque = maxRequired;
     result.finalStripLength  = Lv.last();
@@ -172,7 +174,7 @@ CalculationResult Calculator::calculate(const WinderParams& p)
     result.baseSpeed         = p.baseSpeed;
     result.maxSpeed          = p.maxSpeed;
     result.overload          = p.overload;
-    result.torqueOk          = (maxRequiredOnMotor <= maxMotorAvail);
+    result.torqueOk          = torqueOk;
 
     return result;
 }

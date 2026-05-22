@@ -139,8 +139,8 @@ QGroupBox* MainWindow::createMotorGroup()
 
     spMotorPower = makeSpinBox(1, 99999, 1250, 1, "кВт");
     spNumDrives  = new QSpinBox; spNumDrives->setRange(1, 10); spNumDrives->setValue(1);
-    spBaseSpeed  = makeSpinBox(1, 9999, 250, 0, "об/мин");
-    spMaxSpeed   = makeSpinBox(1, 9999, 450, 0, "об/мин");
+    spBaseSpeed  = makeSpinBox(1, 9999, 264, 0, "об/мин");
+    spMaxSpeed   = makeSpinBox(1, 9999, 810, 0, "об/мин");
     spOverload   = makeSpinBox(0, 200, 25, 1, "%");
     spGearRatio  = makeSpinBox(0.1, 100, 2.5, 2);
 
@@ -158,7 +158,7 @@ QGroupBox* MainWindow::createDrumGroup()
     auto* grp = new QGroupBox("Барабан");
     auto* form = new QFormLayout(grp);
 
-    spDrumRadius  = makeSpinBox(10, 9999, 425, 0, "мм");
+    spDrumRadius  = makeSpinBox(10, 9999, 375, 0, "мм");
     spDrumWeight  = makeSpinBox(0, 99999, 185, 1, "кН");
     spShaftWeight = makeSpinBox(0, 99999, 50,  1, "кН");
     spDrumInertia = makeSpinBox(0, 999999, 1461, 0, "кг·м²");
@@ -175,15 +175,22 @@ QGroupBox* MainWindow::createStripGroup()
     auto* grp = new QGroupBox("Полоса");
     auto* form = new QFormLayout(grp);
 
+    cbStripPreset = new QComboBox;
+    for (const auto& p : getStripPresets())
+        cbStripPreset->addItem(p.name);
+    connect(cbStripPreset, QOverload<int>::of(&QComboBox::currentIndexChanged),
+            this, &MainWindow::onStripPresetChanged);
+
     spStripThickness = makeSpinBox(0.1, 500, 12, 1, "мм");
     spStripWidth     = makeSpinBox(0.01, 10, 1.1, 2, "м");
     spStripSpeed     = makeSpinBox(0.01, 50, 3.5, 2, "м/с");
     spTension        = makeSpinBox(0, 9999, 8, 1, "МПа");
 
-    form->addRow("Толщина:",       spStripThickness);
-    form->addRow("Ширина:",        spStripWidth);
-    form->addRow("Скорость:",      spStripSpeed);
-    form->addRow("Натяжение:",     spTension);
+    form->addRow("Пресет (завод):", cbStripPreset);
+    form->addRow("Толщина:",        spStripThickness);
+    form->addRow("Ширина:",         spStripWidth);
+    form->addRow("Скорость:",       spStripSpeed);
+    form->addRow("Натяжение:",      spTension);
     return grp;
 }
 
@@ -231,7 +238,7 @@ QGroupBox* MainWindow::createCalcGroup()
     auto* grp = new QGroupBox("Параметры расчёта");
     auto* form = new QFormLayout(grp);
 
-    spMaxCoilRadius = makeSpinBox(10, 99999, 800, 0, "мм");
+    spMaxCoilRadius = makeSpinBox(10, 99999, 1150, 0, "мм");
     spTimeStep      = makeSpinBox(0.001, 1.0, 0.05, 3, "с");
 
     form->addRow("Макс. радиус рулона:", spMaxCoilRadius);
@@ -395,6 +402,19 @@ void MainWindow::onMaterialChanged(const QString& name)
     spDensity->setValue(mat.density);
     spYieldStrength->setReadOnly(!isCustom);
     spDensity->setReadOnly(!isCustom);
+}
+
+void MainWindow::onStripPresetChanged(int index)
+{
+    const auto presets = getStripPresets();
+    if (index <= 0 || index >= presets.size()) return;
+    const StripPreset& p = presets[index];
+
+    spStripThickness->setValue(p.thickness);
+    spStripWidth->setValue(p.width);
+    spStripSpeed->setValue(p.speed);
+    if (!p.materialKey.isEmpty() && materials.contains(p.materialKey))
+        cbMaterial->setCurrentText(p.materialKey);
 }
 
 void MainWindow::onCalculate()
